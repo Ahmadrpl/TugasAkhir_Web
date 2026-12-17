@@ -10,4 +10,6 @@ urlpatterns = [
     path('kontak/', views.kontak, name='kontak'),
     path('login/', views.login_user, name='login'),
     path('artikel/<slug:slug>/', views.detail_artikel, name='detail_artikel'),
+    path('register/', views.register_user, name='register'),
+    path('logout/', views.logout_user, name='logout'),
 ]

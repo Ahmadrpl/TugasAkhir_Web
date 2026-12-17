@@ -77,12 +77,19 @@
         <div class="logo">RuangBaca.</div>
 
         <div>
-            <a href="/">Beranda</a>
-            <a href="/about/">About</a>
-            <a href="/artikel/">Artikel</a>
-            <a href="/galeri/">Galeri</a>
-            <a href="/kontak/">Kontak</a>
-            <a href="/login/">Login</a>
+            <a href="{% url 'home' %}">Beranda</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'artikel' %}">Artikel</a>
+            <a href="{% url 'galeri' %}">Galeri</a>
+            <a href="{% url 'kontak' %}">Kontak</a>
+
+    {% if user.is_authenticated %}
+            <span>Halo, {{ user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Daftar</a>
+    {% endif %}
         </div>
     </nav>
 

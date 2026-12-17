@@ -3,6 +3,10 @@ from django.contrib import messages
 from django.shortcuts import render, redirect
 from django.shortcuts import render
 from .models import Post
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import authenticate, login, logout
+from django.contrib import messages
+from django.shortcuts import render, redirect
 
 
 def home(request):
@@ -80,3 +84,22 @@ def detail_artikel(request, slug):
     return render(request, 'blog/detail_artikel.html', {
         'artikel': artikel
     })
+
+def register_user(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            messages.success(request, 'Pendaftaran berhasil! Silakan login.')
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'blog/register.html', {'form': form})
+
+
+def logout_user(request):
+    logout(request)
+    messages.success(request, 'Kamu berhasil logout.')
+    return redirect('login')
