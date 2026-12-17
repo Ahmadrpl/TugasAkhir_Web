@@ -1,0 +1,118 @@
+
+{% extends 'blog/base.html' %}
+
+{% block title %}Tentang Kami - RuangBaca{% endblock %}
+
+{% block content %}
+
+<style>
+    .about-hero {
+        background: linear-gradient(120deg, #1e3a8a, #3b82f6);
+        color: white;
+        padding: 55px 40px;
+        border-radius: 18px;
+        margin-bottom: 35px;
+    }
+
+    .about-hero h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .about-hero p {
+        line-height: 1.8;
+        max-width: 700px;
+    }
+
+    .about-box {
+        background: white;
+        padding: 30px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        line-height: 1.8;
+    }
+
+    .about-box h2 {
+        color: #1e40af;
+        margin-bottom: 15px;
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+        gap: 20px;
+    }
+</style>
+
+<section class="about-hero">
+    <h1>Tentang RuangBaca</h1>
+    <p>
+        RuangBaca hadir sebagai tempat untuk berbagi informasi,
+        pengalaman, dan pengetahuan melalui berbagai artikel
+        yang mudah dibaca dan dipahami.
+    </p>
+</section>
+
+<div class="about-box">
+    <h2>Siapa Kami?</h2>
+    <p>
+        RuangBaca merupakan sebuah website blog yang menyediakan
+        berbagai informasi dari beragam topik. Website ini
+        dikembangkan sebagai media untuk menyampaikan informasi
+        sekaligus menjadi tempat bagi pengguna untuk berbagi
+        tulisan dan ide.
+    </p>
+</div>
+
+<div class="about-box">
+    <h2>Tujuan Kami</h2>
+    <p>
+        Tujuan RuangBaca adalah memberikan kemudahan kepada
+        masyarakat dalam memperoleh informasi melalui internet.
+        Kami juga ingin menjadikan kegiatan membaca sebagai
+        kebiasaan yang menyenangkan dan bermanfaat.
+    </p>
+</div>
+
+<h2 style="margin-bottom:20px;">Apa yang Ada di RuangBaca?</h2>
+
+<div class="about-grid">
+
+    <div class="about-box">
+        <h2>📚 Artikel</h2>
+        <p>
+            Berbagai tulisan dan informasi yang dapat menambah
+            wawasan pembaca.
+        </p>
+    </div>
+
+    <div class="about-box">
+        <h2>💡 Inspirasi</h2>
+        <p>
+            Berbagi ide dan pengalaman yang bisa memberikan
+            inspirasi bagi orang lain.
+        </p>
+    </div>
+
+    <div class="about-box">
+        <h2>🌐 Informasi</h2>
+        <p>
+            Menyediakan informasi yang dapat diakses dengan
+            mudah kapan saja.
+        </p>
+    </div>
+
+</div>
+
+<div class="about-box">
+    <h2>Harapan Kami</h2>
+    <p>
+        Kami berharap RuangBaca dapat menjadi salah satu media
+        informasi yang bermanfaat bagi banyak orang. Melalui
+        website ini, setiap orang dapat membaca, belajar,
+        dan mendapatkan pengetahuan baru.
+    </p>
+</div>
+
+{% endblock %}

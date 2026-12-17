@@ -1,0 +1,193 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+<style>
+    .gallery-page {
+        background: #f8fafc;
+        padding-bottom: 70px;
+    }
+
+    .gallery-hero {
+        background: linear-gradient(135deg, #172554, #2563eb, #60a5fa);
+        padding: 75px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .gallery-hero h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .gallery-hero p {
+        max-width: 650px;
+        margin: auto;
+        line-height: 1.8;
+        color: #e0ecff;
+    }
+
+    .gallery-container {
+        max-width: 1150px;
+        margin: 50px auto;
+        padding: 0 22px;
+    }
+
+    .gallery-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 28px;
+        color: #172554;
+        margin-bottom: 10px;
+    }
+
+    .gallery-heading p {
+        color: #64748b;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+    }
+
+    .gallery-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+        transition: 0.3s ease;
+    }
+
+    .gallery-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.13);
+    }
+
+    .gallery-image {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        display: block;
+        transition: 0.4s;
+    }
+
+    .gallery-card:hover .gallery-image {
+        transform: scale(1.04);
+    }
+
+    .gallery-image-wrapper {
+        overflow: hidden;
+        position: relative;
+    }
+
+    .gallery-info {
+        padding: 22px;
+    }
+
+    .gallery-info h3 {
+        color: #1e293b;
+        font-size: 20px;
+        margin: 0 0 10px;
+    }
+
+    .gallery-info p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .gallery-label {
+        display: inline-block;
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .gallery-empty {
+        text-align: center;
+        background: white;
+        padding: 50px 20px;
+        border-radius: 15px;
+        color: #64748b;
+        grid-column: 1 / -1;
+    }
+
+    @media (max-width: 600px) {
+        .gallery-hero h1 {
+            font-size: 29px;
+        }
+
+        .gallery-hero {
+            padding: 55px 18px;
+        }
+    }
+</style>
+
+<div class="gallery-page">
+
+    <section class="gallery-hero">
+        <h1>Galeri RuangBaca</h1>
+        <p>
+            Jelajahi berbagai dokumentasi, aktivitas, dan momen
+            menarik seputar pendidikan, pengetahuan, dan teknologi.
+        </p>
+    </section>
+
+    <div class="gallery-container">
+
+        <div class="gallery-heading">
+            <h2>Dokumentasi Kami</h2>
+            <p>
+                Kumpulan momen dan inspirasi yang tersimpan di RuangBaca.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            {% for item in gambar %}
+
+            <div class="gallery-card">
+
+                <div class="gallery-image-wrapper">
+                    {% if item.image %}
+                    <img
+                        src="{{ item.image.url }}"
+                        alt="{{ item.title }}"
+                        class="gallery-image">
+                    {% endif %}
+                </div>
+
+                <div class="gallery-info">
+                    <span class="gallery-label">Galeri RuangBaca</span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p>{{ item.description|default:"Dokumentasi kegiatan dan informasi dari RuangBaca." }}</p>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="gallery-empty">
+                <h3>Galeri Belum Tersedia</h3>
+                <p>Silakan tambahkan foto melalui halaman Django Admin.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

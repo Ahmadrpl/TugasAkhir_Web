@@ -1,0 +1,39 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 850px; margin: 40px auto; padding: 25px;">
+
+    <a href="{% url 'artikel' %}" style="color: #2563eb; text-decoration: none;">
+        ← Kembali ke Artikel
+    </a>
+
+    <h1 style="margin-top: 25px; color: #1e293b;">
+        {{ artikel.title }}
+    </h1>
+
+    <p style="color: #64748b;">
+        Kategori: {{ artikel.category.name }} |
+        Penulis: {{ artikel.author.username }} |
+        {{ artikel.created_at|date:"d F Y" }}
+    </p>
+
+    {% if artikel.image %}
+        <img src="{{ artikel.image.url }}"
+             alt="{{ artikel.title }}"
+             style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin: 20px 0;">
+    {% endif %}
+
+    <div style="font-size: 17px; line-height: 1.9; color: #334155; white-space: pre-line;">
+        {{ artikel.content }}
+    </div>
+
+    <hr style="margin: 30px 0;">
+
+    <a href="{% url 'artikel' %}"
+       style="background: #2563eb; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none;">
+        Kembali ke Daftar Artikel
+    </a>
+
+</div>
+{% endblock %}
